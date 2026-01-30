@@ -1,0 +1,76 @@
+#include <iostream>
+#include <windows.h>
+#include <locale>
+
+using namespace std;
+
+int main() {
+    setlocale(LC_ALL, "Russian");
+
+    system("cls");
+
+    cout << "[ + ] Фигура: \"Змейка\"" << endl << endl;
+
+    int size;
+    cout << "[ + ] Размер:\t";
+    cin >> size;
+
+    if (size <= 0) {
+        cout << "[ ! ] Размер должен быть положительным!" << endl;
+        return 1;
+    }
+
+    char texture;
+    cout << "[ + ] Текстура:\t";
+    cin >> texture;
+
+    cout << endl << "[ + ] Результат:" << endl << endl;
+
+    for (int row = 0; row < size; row++) {
+        for (int col = 0; col < size; col++) {
+
+            if (row % 2 == 0) {
+                cout << texture;
+            }
+            else {
+                if (row % 4 == 1) {
+                    if (col == size - 1) {
+                        cout << texture;
+                    }
+                    else {
+                        cout << ".";
+                    }
+                }
+                else { 
+                    if (col == 0) {
+                        cout << texture;
+                    }
+                    else {
+                        cout << ".";
+                    }
+                }
+            }
+
+            if (col < size - 1) {
+                int spaces = 5;
+
+                if (row % 2 == 0) {
+                    spaces = 4;
+                }
+                else if (row % 4 == 1 && col == size - 2) {
+                    spaces = 6;
+                }
+                else if (row % 4 == 3 && col == 0) {
+                    spaces = 6;
+                }
+
+                for (int s = 0; s < spaces; s++) {
+                    cout << " ";
+                }
+            }
+        }
+        cout << endl;
+    }
+
+    return 0;
+}
